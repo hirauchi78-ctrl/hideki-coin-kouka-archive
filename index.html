@@ -1,0 +1,29 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HIDEKI COIN 校歌アーカイブ検証 / Kouka Archive Verification</title>
+<style>body{font-family:system-ui,sans-serif;max-width:900px;margin:2em auto;padding:0 1em;line-height:1.6}
+input{width:100%;padding:.6em;font-size:1em}table{width:100%;border-collapse:collapse;font-size:.85em}
+td,th{border-bottom:1px solid #ddd;padding:.4em;text-align:left;word-break:break-all}
+.card{background:#f6f8fa;border-radius:8px;padding:1em}</style></head><body>
+<h1>校歌アーカイブ検証</h1>
+<p>日本の学校の校歌音源の「存在証明」台帳です。音源そのものは公開せず、SHA-256ハッシュ・ブロック高・txidだけを公開します。
+This is a proof-of-existence ledger for Japanese school anthem recordings. Only hashes and metadata are published, never the audio itself.</p>
+<div class="card" id="anchor"></div>
+<p><input id="q" placeholder="学校名・都道府県・ハッシュで検索 / Search school, prefecture, hash"></p>
+<p id="count"></p>
+<table><thead><tr><th>学校 / School</th><th>都道府県</th><th>ブロック高</th><th>SHA-256</th><th>txid</th></tr></thead>
+<tbody id="rows"></tbody></table>
+<script>
+const A={"project": "HIDEKI COIN / Kouka Archive", "generated_at_jst": "2026-12-26T11:02:55+09:00", "records": 3608, "schools": 2674, "prefectures": 58, "registry_sha256": "f6def3f1c314f903a4d14ec4283e6a7827e3dd72f3bb256d380f330a41e407ed", "chain_id": "HIDEKI-MAINNET-v21-8-FINAL", "genesis_hash": "00b24ee5b337b1cf0b1d3790338342c3ee1784c652de95b98b30ac48ebe5f039", "height": 4394, "tip_short": "0e7301a4", "consistent": true};
+document.getElementById('anchor').innerHTML=
+ `<b>刻印 ${A.records.toLocaleString()}件 / ${A.schools.toLocaleString()}校</b>　チェーン高さ ${A.height}　更新 ${A.generated_at_jst}<br>
+  台帳SHA-256: <code>${A.registry_sha256}</code>`;
+let D=[];
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;draw('')});
+function draw(q){const t=D.filter(r=>!q||(r.school+r.pref+r.sha256+r.txid).includes(q));
+ document.getElementById('count').textContent=t.length.toLocaleString()+' 件';
+ document.getElementById('rows').innerHTML=t.slice(0,200).map(r=>
+ `<tr><td>${r.school}<br><small>${r.file}</small></td><td>${r.pref}</td><td>${r.height}</td>
+  <td><code>${r.sha256.slice(0,16)}…</code></td><td><code>${r.txid.slice(0,16)}…</code></td></tr>`).join('');}
+document.getElementById('q').addEventListener('input',e=>draw(e.target.value.trim()));
+</script></body></html>
