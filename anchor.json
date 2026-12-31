@@ -1,13 +1,13 @@
 {
   "project": "HIDEKI COIN / Kouka Archive",
-  "generated_at_jst": "2026-12-31T07:03:00+09:00",
-  "records": 4007,
-  "schools": 3021,
+  "generated_at_jst": "2027-01-01T07:02:51+09:00",
+  "records": 4029,
+  "schools": 3043,
   "prefectures": 58,
-  "registry_sha256": "74ea629346d8ccd2b20193e3b2f6051567430a42521a08243aacad8568d03b8f",
+  "registry_sha256": "9346fa39701bb40c96d7bff8418436520b40e8af12319799c1994c9e4694edc1",
   "chain_id": "HIDEKI-MAINNET-v21-8-FINAL",
   "genesis_hash": "00b24ee5b337b1cf0b1d3790338342c3ee1784c652de95b98b30ac48ebe5f039",
-  "height": 5221,
-  "tip_short": "03570fc5",
+  "height": 5362,
+  "tip_short": "009cf7a0",
   "consistent": true
 }
