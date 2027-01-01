@@ -25,7 +25,7 @@ Pick or drop a recording file: its SHA-256 is computed locally in your browser a
 <tbody id="rows"></tbody></table>
 <p><button id="more" hidden>もっと表示 / Show more</button></p>
 <script>
-const A={"project": "HIDEKI COIN / Kouka Archive", "generated_at_jst": "2027-01-01T13:56:43+09:00", "records": 4029, "schools": 3043, "prefectures": 47, "overseas_regions": 11, "overseas_records": 15, "regions": 58, "registry_sha256": "9346fa39701bb40c96d7bff8418436520b40e8af12319799c1994c9e4694edc1", "chain_id": "HIDEKI-MAINNET-v21-8-FINAL", "genesis_hash": "00b24ee5b337b1cf0b1d3790338342c3ee1784c652de95b98b30ac48ebe5f039", "height": 5368, "tip_short": "0093d387", "consistent": true};
+const A={"project": "HIDEKI COIN / Kouka Archive", "generated_at_jst": "2027-01-01T14:08:02+09:00", "records": 4030, "schools": 3044, "prefectures": 47, "overseas_regions": 11, "overseas_records": 15, "regions": 58, "registry_sha256": "bdce93abd7e9b4de543e317cae9046f7dba4b3a3d59e8ee533ac08aca1a978e6", "chain_id": "HIDEKI-MAINNET-v21-8-FINAL", "genesis_hash": "00b24ee5b337b1cf0b1d3790338342c3ee1784c652de95b98b30ac48ebe5f039", "height": 5379, "tip_short": "0f55c436", "consistent": true};
 const JP47=new Set("北海道 青森県 岩手県 宮城県 秋田県 山形県 福島県 茨城県 栃木県 群馬県 埼玉県 千葉県 東京都 神奈川県 新潟県 富山県 石川県 福井県 山梨県 長野県 岐阜県 静岡県 愛知県 三重県 滋賀県 京都府 大阪府 兵庫県 奈良県 和歌山県 鳥取県 島根県 岡山県 広島県 山口県 徳島県 香川県 愛媛県 高知県 福岡県 佐賀県 長崎県 熊本県 大分県 宮崎県 鹿児島県 沖縄県".split(' '));
 let D=[],shown=200,current=[];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -57,13 +57,8 @@ async function verifyFile(f){
  const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',buf))].map(b=>b.toString(16).padStart(2,'0')).join('');
  const hits=D.filter(r=>r.sha256===hash);
  out.innerHTML=hits.length
-  ?'<span class="ok">✓ 台帳の記録と一致しました / Match found</span>
-'+hits.map(r=>esc(r.school)+'（'+esc(r.pref)+'） ブロック高 '+r.height+'
-SHA-256: '+hash+'
-txid: '+esc(r.txid)).join('
-')
-  :'<span class="ng">台帳に一致する記録はありませんでした / No match in the ledger</span>
-SHA-256: '+hash;
+  ?'<span class="ok">✓ 台帳の記録と一致しました / Match found</span>\n'+hits.map(r=>esc(r.school)+'（'+esc(r.pref)+'） ブロック高 '+r.height+'\nSHA-256: '+hash+'\ntxid: '+esc(r.txid)).join('\n')
+  :'<span class="ng">台帳に一致する記録はありませんでした / No match in the ledger</span>\nSHA-256: '+hash;
 }
 document.getElementById('file').addEventListener('change',e=>verifyFile(e.target.files[0]));
 const drop=document.getElementById('drop');
